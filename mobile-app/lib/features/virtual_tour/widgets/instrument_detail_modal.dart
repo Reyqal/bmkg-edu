@@ -24,6 +24,8 @@ class _InstrumentDetailModalState extends State<InstrumentDetailModal> {
   int _activeTab = 0; // 0: Deskripsi, 1: Cara Kerja
   int _selectedStepNumber = 1;
 
+  bool get _hasCaraKerja => widget.instrument.langkahCaraKerja.isNotEmpty;
+
   @override
   void initState() {
     super.initState();
@@ -80,7 +82,7 @@ class _InstrumentDetailModalState extends State<InstrumentDetailModal> {
               _buildHeader(context),
               const SizedBox(height: 10),
               Expanded(
-                child: _activeTab == 0
+                child: (!_hasCaraKerja || _activeTab == 0)
                     ? _buildDescriptionTab(isWide)
                     : _buildHowItWorksTab(isWide),
               ),
@@ -98,7 +100,7 @@ class _InstrumentDetailModalState extends State<InstrumentDetailModal> {
       alignment: Alignment.center,
       children: [
         Text(
-          _activeTab == 0 ? 'DESKRIPSI ALAT' : 'CARA KERJA',
+          (!_hasCaraKerja || _activeTab == 0) ? 'DESKRIPSI ALAT' : 'CARA KERJA',
           style: BmkgTheme.displayStyle(
             fontSize: 21,
             fontWeight: FontWeight.w700,
@@ -476,8 +478,10 @@ class _InstrumentDetailModalState extends State<InstrumentDetailModal> {
       children: [
         const Spacer(),
         _tabPill('Deskripsi', 0),
-        const SizedBox(width: 12),
-        _tabPill('Cara Kerja', 1),
+        if (_hasCaraKerja) ...[
+          const SizedBox(width: 12),
+          _tabPill('Cara Kerja', 1),
+        ],
         const Spacer(),
         ValueListenableBuilder<String?>(
           valueListenable: AudioGuideService.instance.speakingKey,

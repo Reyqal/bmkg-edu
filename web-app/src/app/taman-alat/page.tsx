@@ -308,6 +308,9 @@ export default function TamanAlatWebPage() {
 
   const exploredSet = new Set(peserta?.explored_instruments ?? []);
   const exploredCount = exploredSet.size;
+  const modalHasCaraKerja =
+    (modalInstrument?.langkah_cara_kerja.length ?? 0) > 0;
+  const effectiveModalTab = modalHasCaraKerja ? activeTab : "deskripsi";
 
   return (
     <div className="min-h-screen bmkg-pastel-sky-bg flex flex-col">
@@ -432,10 +435,8 @@ export default function TamanAlatWebPage() {
                       setSelected(inst);
                     }}
                     aria-label={inst.nama_alat}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-105 focus:outline-none ${
-                      spriteUrl === null && isSelected
-                        ? "rounded-3xl border-[3px] border-[#F5C96B] shadow-[0_0_24px_rgba(245,201,107,0.75)]"
-                        : ""
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 transition-transform focus:outline-none ${
+                      spriteUrl !== null ? "hover:scale-105" : ""
                     }`}
                     style={{
                       left: `${inst.koordinat_x * 100}%`,
@@ -463,7 +464,19 @@ export default function TamanAlatWebPage() {
                         }`}
                       />
                     ) : (
-                      <span className="sr-only">{inst.nama_alat}</span>
+                      <>
+                        {isSelected && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -inset-2 rounded-full blur-xl transition-opacity duration-200"
+                            style={{
+                              background:
+                                "radial-gradient(ellipse at center, rgba(245,201,107,0.68) 0%, rgba(245,201,107,0.34) 52%, rgba(245,201,107,0) 78%)",
+                            }}
+                          />
+                        )}
+                        <span className="sr-only">{inst.nama_alat}</span>
+                      </>
                     )}
                   </button>
 
@@ -632,7 +645,9 @@ export default function TamanAlatWebPage() {
             {/* Header Modal */}
             <div className="relative flex items-center justify-center pb-3">
               <h2 className="font-display text-2xl font-bold tracking-wide">
-                {activeTab === "deskripsi" ? "DESKRIPSI ALAT" : "CARA KERJA"}
+                {effectiveModalTab === "deskripsi"
+                  ? "DESKRIPSI ALAT"
+                  : "CARA KERJA"}
               </h2>
               <button
                 type="button"
@@ -645,7 +660,7 @@ export default function TamanAlatWebPage() {
             </div>
 
             {/* Konten Tab */}
-            {activeTab === "deskripsi" ? (
+            {effectiveModalTab === "deskripsi" ? (
               <div className="grid gap-4 md:grid-cols-12">
                 <div className="md:col-span-5 flex items-center justify-center rounded-2xl border-2 border-bmkg-brown bg-white p-5 min-h-[240px]">
                   <img
@@ -775,24 +790,26 @@ export default function TamanAlatWebPage() {
                   type="button"
                   onClick={() => setActiveTab("deskripsi")}
                   className={`rounded-xl border-2 border-bmkg-brown px-6 py-2 font-display text-sm font-semibold transition ${
-                    activeTab === "deskripsi"
+                    effectiveModalTab === "deskripsi"
                       ? "bg-bmkg-brown text-[#FFFDF7]"
                       : "bg-[#FFFDF7] text-bmkg-brown hover:bg-bmkg-butter/60"
                   }`}
                 >
                   Deskripsi
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("cara_kerja")}
-                  className={`rounded-xl border-2 border-bmkg-brown px-6 py-2 font-display text-sm font-semibold transition ${
-                    activeTab === "cara_kerja"
-                      ? "bg-bmkg-brown text-[#FFFDF7]"
-                      : "bg-[#FFFDF7] text-bmkg-brown hover:bg-bmkg-butter/60"
-                  }`}
-                >
-                  Cara Kerja
-                </button>
+                {modalHasCaraKerja && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("cara_kerja")}
+                    className={`rounded-xl border-2 border-bmkg-brown px-6 py-2 font-display text-sm font-semibold transition ${
+                      effectiveModalTab === "cara_kerja"
+                        ? "bg-bmkg-brown text-[#FFFDF7]"
+                        : "bg-[#FFFDF7] text-bmkg-brown hover:bg-bmkg-butter/60"
+                    }`}
+                  >
+                    Cara Kerja
+                  </button>
+                )}
               </div>
 
               <button

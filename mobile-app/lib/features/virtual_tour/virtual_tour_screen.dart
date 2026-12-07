@@ -369,16 +369,13 @@ class _VirtualTourScreenState extends State<VirtualTourScreen>
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              border: isSelected
-                  ? Border.all(color: BmkgColors.butterDeep, width: 3)
-                  : null,
+              borderRadius: BorderRadius.circular(boxH / 2),
               boxShadow: isSelected
                   ? [
                       BoxShadow(
-                        color: BmkgColors.butterDeep.withValues(alpha: 0.45),
-                        blurRadius: 18,
-                        spreadRadius: 2,
+                        color: BmkgColors.butterDeep.withValues(alpha: 0.58),
+                        blurRadius: 26,
+                        spreadRadius: 4,
                       ),
                     ]
                   : null,

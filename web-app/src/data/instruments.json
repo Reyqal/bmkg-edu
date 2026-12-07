@@ -124,9 +124,9 @@
       ],
       "fakta_lokal": "Satu milimeter curah hujan pada penangkar OBS berarti terdapat 1 liter air hujan yang merata pada setiap 1 meter persegi lahan datar. Data harian dari OBS Stasiun Palu menjadi acuan penting bagi sektor pertanian Lembah Palu dan mitigasi banjir bandang.",
       "narasi_audio": "Kenalkan, ini Penangkar Hujan Observatorium atau disingkat OBS! Alat manual berbentuk corong tinggi ini adalah standar utama BMKG untuk menakar akumulasi hujan harian. Setiap pagi pukul tujuh, petugas observer membuka keran alat ini dan mengukur airnya dengan gelas ukur. Ingat ya, satu milimeter hujan artinya satu liter air di setiap satu meter persegi!",
-      "koordinat_x": 0.77,
-      "koordinat_y": 0.38,
-      "width_ratio": 0.06,
+      "koordinat_x": 0.83,
+      "koordinat_y": 0.39,
+      "width_ratio": 0.041,
       "is_animated": false,
       "sprite_path": "assets/images/sprites/sprite_penangkar_hujan_corong.png",
       "diagram_cara_kerja_path": "assets/images/sprites/sprite_penangkar_hujan_corong.png"
@@ -263,29 +263,7 @@
       "parameter_ukur": "Pengamatan Otomatis Multi-Parameter & Pemindaian Awan Hujan",
       "satuan": "dBZ (Reflektivitas Radar), hPa, °C, %, mm, Knot",
       "deskripsi": "Gedung Operasional BMKG merupakan pusat kendali tempat seluruh data dari sensor Taman Alat, Automatic Weather Station (AWS), serta kubah Radar Cuaca Doppler diolah secara real-time untuk menghasilkan sandi METAR/SPECI penerbangan, prakiraan cuaca, dan peringatan dini.",
-      "langkah_cara_kerja": [
-        {
-          "nomor": 1,
-          "judul": "Akuisisi Data AWS Real-Time",
-          "penjelasan": "Sensor Automatic Weather Station (AWS) di taman alat mengirim data suhu, tekanan udara, kelembapan, curah hujan, radiasi, dan angin setiap menit secara otomatis ke server operasional.",
-          "pin_x": 0.35,
-          "pin_y": 0.65
-        },
-        {
-          "nomor": 2,
-          "judul": "Pemindaian Awan oleh Radar Cuaca",
-          "penjelasan": "Antena di dalam kubah putih (radome) memancarkan gelombang elektromagnetik berputar 360° untuk mendeteksi pertumbuhan awan Cumulonimbus, arah gerak hujan, dan potensi angin kencang hingga radius ratusan kilometer.",
-          "pin_x": 0.72,
-          "pin_y": 0.22
-        },
-        {
-          "nomor": 3,
-          "judul": "Analisis Prakirawan & Peringatan Dini",
-          "penjelasan": "Prakirawan (Forecaster) dan Tim DATIN BMKG memverifikasi seluruh data lalu menyebarluaskan informasi cuaca publik, penerbangan, maritim Teluk Palu, dan peringatan dini cuaca ekstrem.",
-          "pin_x": 0.52,
-          "pin_y": 0.48
-        }
-      ],
+      "langkah_cara_kerja": [],
       "fakta_lokal": "Dari ruang operasional Stasiun Meteorologi Kelas I Mutiara SIS Al-Jufri (kode ICAO: WAML), petugas BMKG bekerja 24 jam penuh secara bergantian untuk melayani informasi cuaca Bandara Palu, pelayaran Teluk Palu, dan masyarakat Sulawesi Tengah.",
       "narasi_audio": "Dan ini adalah jantung dari seluruh kegiatan pengamatan: Gedung Operasional BMKG beserta sistem AWS dan Kubah Radar Cuaca! Di sinilah semua data dari Taman Alat dan pantulan radar awan hujan diolah oleh petugas prakirawan selama dua puluh empat jam penuh untuk keselamatan penerbangan, nelayan di Teluk Palu, serta peringatan dini bagi masyarakat.",
       "koordinat_x": 0.72,
