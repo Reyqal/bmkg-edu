@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --bmkg-bg-cream: #FFFDF7;
+  --bmkg-bg-soft: #F7F1E5;
+  --bmkg-bg-page: #F6F7EE;
+  --bmkg-brown: #5C4B3B;
+  --bmkg-brown-muted: #7F6D5C;
+  --bmkg-green: #74A868;
+  --bmkg-green-soft: #E9F3E4;
+  --bmkg-sky: #E3F1FA;
+  --bmkg-butter: #FDF0C8;
+  --bmkg-peach: #FBE9E1;
+  --font-fredoka: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-plus-jakarta-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--bmkg-bg-cream);
+  --color-foreground: var(--bmkg-brown);
+  --color-bmkg-cream: var(--bmkg-bg-cream);
+  --color-bmkg-soft: var(--bmkg-bg-soft);
+  --color-bmkg-page: var(--bmkg-bg-page);
+  --color-bmkg-brown: var(--bmkg-brown);
+  --color-bmkg-muted: var(--bmkg-brown-muted);
+  --color-bmkg-green: var(--bmkg-green);
+  --color-bmkg-green-soft: var(--bmkg-green-soft);
+  --color-bmkg-sky: var(--bmkg-sky);
+  --color-bmkg-butter: var(--bmkg-butter);
+  --color-bmkg-peach: var(--bmkg-peach);
+  --font-display: var(--font-fredoka);
+  --font-sans: var(--font-plus-jakarta-sans);
+}
+
+body {
+  background-color: var(--bmkg-bg-page);
+  color: var(--bmkg-brown);
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-fredoka), system-ui, sans-serif;
+}
+
+.bmkg-card {
+  background-color: var(--bmkg-bg-cream);
+  border: 2px solid var(--bmkg-brown);
+  border-radius: 24px;
+  box-shadow: 0 3px 0 rgba(92, 75, 59, 0.12);
+}
+
+.bmkg-pastel-sky-bg {
+  background: linear-gradient(135deg, #E8F4FD 0%, #FAFBF4 52%, #EDF5E7 100%);
+}
+
+@keyframes bmkg-cloud-drift {
+  0% {
+    transform: translateX(-14%);
+  }
+  100% {
+    transform: translateX(112%);
+  }
+}
+
+.animate-bmkg-cloud {
+  animation: bmkg-cloud-drift 38s linear infinite;
+}

@@ -1,0 +1,45 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.jks
+key.properties
+
+# Node / Next.js (web-app)
+web-app/node_modules/
+web-app/.next/
+web-app/out/
+web-app/build/
+web-app/coverage/
+web-app/*.tsbuildinfo
+web-app/next-env.d.ts
+
+# Flutter / Dart (mobile-app)
+mobile-app/.dart_tool/
+mobile-app/.packages
+mobile-app/build/
+mobile-app/.flutter-plugins
+mobile-app/.flutter-plugins-dependencies
+mobile-app/android/.gradle/
+mobile-app/android/local.properties
+mobile-app/android/captures/
+mobile-app/android/gradlew
+mobile-app/android/gradlew.bat
+mobile-app/android/app/debug/
+mobile-app/android/app/profile/
+mobile-app/android/app/release/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*

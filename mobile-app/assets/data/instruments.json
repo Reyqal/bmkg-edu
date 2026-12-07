@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0.0",
+  "station": {
+    "kode_stasiun": "WAML",
+    "nama_stasiun": "Stasiun Meteorologi Kelas I Mutiara SIS Al-Jufri Palu",
+    "lokasi": "Palu, Sulawesi Tengah",
+    "background_path": "assets/images/sprites/bg_taman_kosong.png",
+    "aspect_ratio": 1.7778
+  },
+  "instruments": [
+    {
+      "id": "sangkar_meteorologi",
+      "urutan": 1,
+      "kode_qr": "BMKG-WAML-01",
+      "nama_alat": "Sangkar Meteorologi",
+      "nama_internasional": "Stevenson Screen",
+      "parameter_ukur": "Suhu Udara & Kelembapan Relatif",
+      "satuan": "°C dan %",
+      "deskripsi": "Sangkar meteorologi (dikenal secara internasional sebagai Stevenson Screen) adalah bangunan pelindung berbentuk rumah kecil bercat putih yang digunakan untuk menempatkan dan melindungi alat pengukur suhu serta kelembapan udara agar pembacaan tetap akurat dan terstandar.",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Atap Ganda dan Cat Putih",
+          "penjelasan": "Memantulkan radiasi panas matahari secara maksimal dan melindungi instrumen di dalam dari guyuran air hujan langsung.",
+          "pin_x": 0.48,
+          "pin_y": 0.22
+        },
+        {
+          "nomor": 2,
+          "judul": "Dinding Kisi-Kisi (Jalusi)",
+          "penjelasan": "Mengalirkan udara alami secara bebas melewati sensor tanpa hambatan, sekaligus menahan sinar matahari langsung masuk ke dalam sangkar.",
+          "pin_x": 0.64,
+          "pin_y": 0.44
+        },
+        {
+          "nomor": 3,
+          "judul": "Sensor di Dalam Sangkar",
+          "penjelasan": "Termometer bola kering, bola basah, maksimum, dan minimum mengukur suhu serta kelembapan udara murni pada ketinggian standar 1,2 meter di atas permukaan tanah.",
+          "pin_x": 0.44,
+          "pin_y": 0.51
+        }
+      ],
+      "fakta_lokal": "Di Stasiun Meteorologi Mutiara SIS Al-Jufri Palu, suhu udara siang hari di dalam Sangkar Meteorologi sering menembus 34°C hingga 36°C karena topografi Lembah Palu yang dikelilingi pegunungan menyebabkan efek pemanasan lokal yang kuat.",
+      "narasi_audio": "Halo Sobat BMKG! Ini adalah Sangkar Meteorologi atau Stevenson Screen. Rumah kecil berwarna putih ini melindungi termometer pengukur suhu dan kelembapan udara dari sinar matahari langsung serta hujan. Dindingnya dibuat berkisi-kisi agar angin tetap bisa mengalir bebas melewati sensor. Di Lembah Palu, sangkar ini mencatat suhu siang hari yang hangat, sering kali mencapai tiga puluh empat hingga tiga puluh enam derajat Celsius!",
+      "koordinat_x": 0.35,
+      "koordinat_y": 0.45,
+      "width_ratio": 0.11,
+      "is_animated": false,
+      "sprite_path": "assets/images/sprites/sprite_sangkar_meteorologi.png",
+      "diagram_cara_kerja_path": "assets/images/sprites/cara_kerja_sangkar_meteorologi.png"
+    },
+    {
+      "id": "penangkar_hujan_hellmann",
+      "urutan": 2,
+      "kode_qr": "BMKG-WAML-02",
+      "nama_alat": "Penangkar Hujan Hellmann",
+      "nama_internasional": "Hellmann Recording Rain Gauge",
+      "parameter_ukur": "Curah Hujan & Intensitas Hujan Otomatis",
+      "satuan": "mm dan mm/jam",
+      "deskripsi": "Penangkar hujan tipe Hellmann adalah alat pengukur curah hujan mekanik otomatis yang merekam jumlah, durasi, serta intensitas hujan secara terus-menerus selama 24 jam pada selembar kertas grafik bernama pias.",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Corong Penangkap Air Hujan",
+          "penjelasan": "Air hujan masuk melalui mulut corong berdiameter standar dan dialirkan menuju tabung pelampung di bagian dalam silinder.",
+          "pin_x": 0.42,
+          "pin_y": 0.24
+        },
+        {
+          "nomor": 2,
+          "judul": "Pelampung & Pena Pencatat",
+          "penjelasan": "Naiknya permukaan air mengangkat pelampung yang terhubung ke tangkai pena, sehingga pena menggores garis grafik pada silinder jam yang berputar.",
+          "pin_x": 0.56,
+          "pin_y": 0.50
+        },
+        {
+          "nomor": 3,
+          "judul": "Pengurasan Otomatis (Siphon)",
+          "penjelasan": "Ketika curah hujan mencapai 10 milimeter, pipa siphon otomatis menguras air ke wadah penampung bawah agar pena kembali ke angka nol dan siap mencatat lagi.",
+          "pin_x": 0.50,
+          "pin_y": 0.74
+        }
+      ],
+      "fakta_lokal": "Kota Palu dikenal sebagai salah satu wilayah dengan curah hujan tahunan terendah di Indonesia akibat efek bayangan hujan (rain shadow). Grafik Hellmann sangat membantu petugas BMKG Palu memantau hujan lokal berdurasi singkat tetapi berintensitas tinggi.",
+      "narasi_audio": "Ini adalah Penangkar Hujan Hellmann! Berbeda dengan penangkar manual, alat ini mencatat waktu mulai, berhenti, dan derasnya hujan secara otomatis menggunakan pelampung dan pena di atas kertas grafik. Setiap kali air mencapai sepuluh milimeter, sistem siphon otomatis menguras tabung sehingga pencatatan terus berjalan sepanjang hari.",
+      "koordinat_x": 0.44,
+      "koordinat_y": 0.67,
+      "width_ratio": 0.10,
+      "is_animated": false,
+      "sprite_path": "assets/images/sprites/sprite_penangkar_hujan.png",
+      "diagram_cara_kerja_path": "assets/images/sprites/sprite_penangkar_hujan.png"
+    },
+    {
+      "id": "penangkar_hujan_obs",
+      "urutan": 3,
+      "kode_qr": "BMKG-WAML-03",
+      "nama_alat": "Penangkar Hujan OBS",
+      "nama_internasional": "Observatory Manual Rain Gauge",
+      "parameter_ukur": "Akumulasi Curah Hujan Harian",
+      "satuan": "mm (milimeter)",
+      "deskripsi": "Penangkar hujan Observatorium (OBS) merupakan instrumen pengukur curah hujan standar manual yang paling banyak digunakan di stasiun BMKG dan pos hujan kerja sama di seluruh Indonesia sebagai acuan kalibrasi data hujan harian.",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Penampungan Lewat Corong Standar",
+          "penjelasan": "Air hujan ditampung oleh corong tembaga atau logam berluas mulut 100 cm² yang dipasang setinggi 120 cm dari permukaan tanah.",
+          "pin_x": 0.50,
+          "pin_y": 0.22
+        },
+        {
+          "nomor": 2,
+          "judul": "Penyimpanan di Tabung Pelindung",
+          "penjelasan": "Air mengalir ke tabung penampung tertutup di dalam badan alat sehingga terlindung dari penguapan sinar matahari sebelum jadwal pengukuran.",
+          "pin_x": 0.50,
+          "pin_y": 0.52
+        },
+        {
+          "nomor": 3,
+          "judul": "Pengukuran dengan Gelas Ukur",
+          "penjelasan": "Setiap pukul 07.00 waktu setempat, observer membuka keran bawah dan menakar volume air memakai gelas ukur berskala milimeter.",
+          "pin_x": 0.50,
+          "pin_y": 0.78
+        }
+      ],
+      "fakta_lokal": "Satu milimeter curah hujan pada penangkar OBS berarti terdapat 1 liter air hujan yang merata pada setiap 1 meter persegi lahan datar. Data harian dari OBS Stasiun Palu menjadi acuan penting bagi sektor pertanian Lembah Palu dan mitigasi banjir bandang.",
+      "narasi_audio": "Kenalkan, ini Penangkar Hujan Observatorium atau disingkat OBS! Alat manual berbentuk corong tinggi ini adalah standar utama BMKG untuk menakar akumulasi hujan harian. Setiap pagi pukul tujuh, petugas observer membuka keran alat ini dan mengukur airnya dengan gelas ukur. Ingat ya, satu milimeter hujan artinya satu liter air di setiap satu meter persegi!",
+      "koordinat_x": 0.77,
+      "koordinat_y": 0.38,
+      "width_ratio": 0.06,
+      "is_animated": false,
+      "sprite_path": "assets/images/sprites/sprite_penangkar_hujan_corong.png",
+      "diagram_cara_kerja_path": "assets/images/sprites/sprite_penangkar_hujan_corong.png"
+    },
+    {
+      "id": "panci_penguapan",
+      "urutan": 4,
+      "kode_qr": "BMKG-WAML-04",
+      "nama_alat": "Panci Penguapan Terbuka",
+      "nama_internasional": "Class A Open Pan Evaporimeter",
+      "parameter_ukur": "Laju Penguapan Air (Evaporasi)",
+      "satuan": "mm/hari",
+      "deskripsi": "Panci Penguapan Terbuka (Open Pan Evaporimeter) adalah wadah bundar berisi air yang ditempatkan di ruang terbuka untuk mengukur seberapa cepat air menguap ke atmosfer akibat pengaruh panas matahari, angin, dan kelembapan udara.",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Pengisian Air pada Ketinggian Acuan",
+          "penjelasan": "Panci bundar berdiameter 120,7 cm diisi air bersih hingga mendekati batas acuan dan diletakkan di atas rangka kayu agar udara mengalir di bawah dasar panci.",
+          "pin_x": 0.35,
+          "pin_y": 0.48
+        },
+        {
+          "nomor": 2,
+          "judul": "Paparan Matahari & Angin Lokal",
+          "penjelasan": "Selama 24 jam, permukaan air menguap secara alami dipengaruhi radiasi matahari, suhu air (diukur termometer apung), serta hembusan angin permukaan.",
+          "pin_x": 0.56,
+          "pin_y": 0.42
+        },
+        {
+          "nomor": 3,
+          "judul": "Pembacaan Hook Gauge",
+          "penjelasan": "Petugas mengukur penurunan tinggi muka air secara presisi menggunakan alat ukur kait (hook gauge) di dalam bejana penenang (stilling well) dan mengoreksinya dengan data curah hujan.",
+          "pin_x": 0.68,
+          "pin_y": 0.60
+        }
+      ],
+      "fakta_lokal": "Karena Lembah Palu beriklim kering, panas, dan berangin kencang di siang hari, laju penguapan harian yang terukur pada Panci Penguapan Stamet Palu tergolong tinggi dibandingkan wilayah tropis lembap lainnya, sehingga sangat berguna bagi pengelolaan irigasi dan bendungan.",
+      "narasi_audio": "Lihat kolam bundar kecil ini! Namanya Panci Penguapan Terbuka atau Open Pan Evaporimeter. Alat ini mengukur seberapa banyak air yang menguap ke udara setiap harinya. Petugas mengukur perubahan tinggi air dengan alat khusus bernama hook gauge. Karena Palu terkenal panas dan berangin, air di panci ini bisa menguap lebih cepat dibanding daerah lain!",
+      "koordinat_x": 0.66,
+      "koordinat_y": 0.58,
+      "width_ratio": 0.12,
+      "is_animated": false,
+      "sprite_path": "assets/images/sprites/sprite_panci_penguapan_terbuka.png",
+      "diagram_cara_kerja_path": "assets/images/sprites/sprite_panci_penguapan_terbuka.png"
+    },
+    {
+      "id": "campbell_stokes",
+      "urutan": 5,
+      "kode_qr": "BMKG-WAML-05",
+      "nama_alat": "Campbell-Stokes",
+      "nama_internasional": "Campbell-Stokes Sunshine Recorder",
+      "parameter_ukur": "Lama Penyinaran Matahari",
+      "satuan": "Jam dan % Penyinaran",
+      "deskripsi": "Campbell-Stokes adalah instrumen optik berbentuk bola kaca pejal transparan yang berfungsi mengukur lamanya penyinaran matahari cerah dalam satu hari dengan memanfaatkan prinsip pemfokusan cahaya seperti kaca pembesar.",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Bola Kaca Pemfokus Sinar",
+          "penjelasan": "Bola kaca pejal menangkap sinar matahari dari berbagai sudut sejak pagi hingga sore dan memfokuskannya ke satu titik panas di sisi sebaliknya.",
+          "pin_x": 0.50,
+          "pin_y": 0.30
+        },
+        {
+          "nomor": 2,
+          "judul": "Pembakaran Kertas Pias Khusus",
+          "penjelasan": "Titik fokus sinar matahari membakar jejak garis hangus pada kartu pias berskala jam yang terpasang di cekungan bingkai logam. Jenis kartu disesuaikan dengan posisi lintang matahari (lurus, lengkung panjang, atau lengkung pendek).",
+          "pin_x": 0.56,
+          "pin_y": 0.52
+        },
+        {
+          "nomor": 3,
+          "judul": "Perhitungan Durasi Cerah",
+          "penjelasan": "Saat matahari tertutup awan tebal, pembakaran terhenti sementara. Di akhir hari, observer menjumlahkan panjang jejak terbakar untuk mengetahui total jam penyinaran matahari.",
+          "pin_x": 0.48,
+          "pin_y": 0.74
+        }
+      ],
+      "fakta_lokal": "Terletak sangat dekat dengan garis khatulistiwa, Kota Palu menerima penyinaran matahari melimpah sepanjang tahun. Data Campbell-Stokes menjadi salah satu topik yang paling sering menantang pelajar dalam kuis literasi BMKG Edu!",
+      "narasi_audio": "Wah, bola kristal ini bukan untuk meramal, lho! Ini adalah Campbell-Stokes, pengukur lama penyinaran matahari. Cara kerjanya mirip kaca pembesar: bola kaca memfokuskan sinar matahari hingga membakar garis kecil di atas kertas khusus berskala jam. Saat tertutup awan, pembakaran berhenti. Dari panjang jejak terbakar itulah petugas tahu berapa jam matahari bersinar cerah hari ini.",
+      "koordinat_x": 0.58,
+      "koordinat_y": 0.84,
+      "width_ratio": 0.07,
+      "is_animated": false,
+      "sprite_path": "assets/images/sprites/sprite_campbell.png",
+      "diagram_cara_kerja_path": "assets/images/sprites/sprite_campbell.png"
+    },
+    {
+      "id": "anemometer",
+      "urutan": 6,
+      "kode_qr": "BMKG-WAML-06",
+      "nama_alat": "Anemometer",
+      "nama_internasional": "Cup Anemometer & Wind Vane",
+      "parameter_ukur": "Kecepatan & Arah Angin Permukaan",
+      "satuan": "Knot, km/jam, atau m/s dan Derajat (°)",
+      "deskripsi": "Anemometer adalah instrumen yang dipasang pada tiang tinggi (standar 10 meter untuk meteorologi sinoptik dan penerbangan) guna mengukur kecepatan hembusan angin melalui putaran mangkuk serta arah datangnya angin menggunakan sirip penunjuk (wind vane).",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Putaran Mangkuk Penangkap Angin",
+          "penjelasan": "Hembusan angin mendorong tiga mangkuk berbentuk setengah bola sehingga berputar mengelilingi poros vertikal; makin kencang angin, makin cepat putarannya.",
+          "pin_x": 0.50,
+          "pin_y": 0.16
+        },
+        {
+          "nomor": 2,
+          "judul": "Sirip Penunjuk Arah (Wind Vane)",
+          "penjelasan": "Sirip penunjuk arah menyelaraskan diri dengan aliran udara untuk menentukan dari arah mata angin mana (0°–360°) angin bertiup.",
+          "pin_x": 0.60,
+          "pin_y": 0.28
+        },
+        {
+          "nomor": 3,
+          "judul": "Konversi Sinyal ke Ruang Observasi",
+          "penjelasan": "Sensor elektronik mengubah jumlah putaran per detik menjadi satuan kecepatan knot atau km/jam dan mengirimkannya langsung ke layar pemantauan cuaca penerbangan.",
+          "pin_x": 0.50,
+          "pin_y": 0.62
+        }
+      ],
+      "fakta_lokal": "Pemantauan angin di Bandara Mutiara SIS Al-Jufri Palu sangat krusial bagi keselamatan penerbangan karena fenomena angin lembah dan potensi windshear (perubahan mendadak arah/kecepatan angin) saat pesawat lepas landas maupun mendarat.",
+      "narasi_audio": "Lihat mangkuk yang berputar di atas tiang tinggi itu! Itu adalah Anemometer, alat pengukur kecepatan dan arah angin. Makin kencang angin bertiup, makin cepat mangkuknya berputar. Data angin dari alat ini sangat penting bagi pilot di Bandara Mutiara SIS Al-Jufri Palu agar dapat mewaspadai perubahan angin mendadak atau windshear saat mendarat.",
+      "koordinat_x": 0.70,
+      "koordinat_y": 0.50,
+      "width_ratio": 0.08,
+      "is_animated": true,
+      "sprite_path": "assets/images/sprites/sprite_anemometer.png",
+      "diagram_cara_kerja_path": "assets/images/sprites/sprite_anemometer.png"
+    },
+    {
+      "id": "gedung_operasional_radar",
+      "urutan": 7,
+      "kode_qr": "BMKG-WAML-07",
+      "nama_alat": "Gedung Operasional, AWS & Radar Cuaca",
+      "nama_internasional": "Meteorological Operations, AWS & Weather Radar",
+      "parameter_ukur": "Pengamatan Otomatis Multi-Parameter & Pemindaian Awan Hujan",
+      "satuan": "dBZ (Reflektivitas Radar), hPa, °C, %, mm, Knot",
+      "deskripsi": "Gedung Operasional BMKG merupakan pusat kendali tempat seluruh data dari sensor Taman Alat, Automatic Weather Station (AWS), serta kubah Radar Cuaca Doppler diolah secara real-time untuk menghasilkan sandi METAR/SPECI penerbangan, prakiraan cuaca, dan peringatan dini.",
+      "langkah_cara_kerja": [
+        {
+          "nomor": 1,
+          "judul": "Akuisisi Data AWS Real-Time",
+          "penjelasan": "Sensor Automatic Weather Station (AWS) di taman alat mengirim data suhu, tekanan udara, kelembapan, curah hujan, radiasi, dan angin setiap menit secara otomatis ke server operasional.",
+          "pin_x": 0.35,
+          "pin_y": 0.65
+        },
+        {
+          "nomor": 2,
+          "judul": "Pemindaian Awan oleh Radar Cuaca",
+          "penjelasan": "Antena di dalam kubah putih (radome) memancarkan gelombang elektromagnetik berputar 360° untuk mendeteksi pertumbuhan awan Cumulonimbus, arah gerak hujan, dan potensi angin kencang hingga radius ratusan kilometer.",
+          "pin_x": 0.72,
+          "pin_y": 0.22
+        },
+        {
+          "nomor": 3,
+          "judul": "Analisis Prakirawan & Peringatan Dini",
+          "penjelasan": "Prakirawan (Forecaster) dan Tim DATIN BMKG memverifikasi seluruh data lalu menyebarluaskan informasi cuaca publik, penerbangan, maritim Teluk Palu, dan peringatan dini cuaca ekstrem.",
+          "pin_x": 0.52,
+          "pin_y": 0.48
+        }
+      ],
+      "fakta_lokal": "Dari ruang operasional Stasiun Meteorologi Kelas I Mutiara SIS Al-Jufri (kode ICAO: WAML), petugas BMKG bekerja 24 jam penuh secara bergantian untuk melayani informasi cuaca Bandara Palu, pelayaran Teluk Palu, dan masyarakat Sulawesi Tengah.",
+      "narasi_audio": "Dan ini adalah jantung dari seluruh kegiatan pengamatan: Gedung Operasional BMKG beserta sistem AWS dan Kubah Radar Cuaca! Di sinilah semua data dari Taman Alat dan pantulan radar awan hujan diolah oleh petugas prakirawan selama dua puluh empat jam penuh untuk keselamatan penerbangan, nelayan di Teluk Palu, serta peringatan dini bagi masyarakat.",
+      "koordinat_x": 0.72,
+      "koordinat_y": 0.16,
+      "width_ratio": 0.24,
+      "is_animated": false,
+      "sprite_path": null,
+      "diagram_cara_kerja_path": "assets/images/sprites/bg_taman_kosong.png"
+    }
+  ]
+}
