@@ -22,6 +22,10 @@ import {
   recordWebAudioPlayed,
   type UserPeserta,
 } from "@/lib/peserta-service";
+import {
+  speakEnergeticAudioGuide,
+  stopEnergeticAudioGuide,
+} from "@/lib/audio-guide";
 
 interface InstrumentStep {
   nomor: number;
@@ -62,8 +66,6 @@ function toWebSpriteUrl(assetPath: string | null): string | null {
 }
 
 function IsometricAnemometer({ highlighted }: { highlighted: boolean }) {
-  const [cupImgFailed, setCupImgFailed] = useState(false);
-
   return (
     <div className="relative h-full w-full select-none">
       {/* Tiang anemometer (memotong kepala statis paling atas agar diganti rotor berputar 360°) */}
@@ -76,70 +78,62 @@ function IsometricAnemometer({ highlighted }: { highlighted: boolean }) {
             ? "drop-shadow-[0_0_16px_rgba(245,201,107,0.95)]"
             : "drop-shadow-sm"
         }`}
-        style={{ clipPath: "inset(12% 0 0 0)" }}
+        style={{ clipPath: "inset(11.5% 0 0 0)" }}
       />
 
-      {/* Rotor mangkuk berputar 360° dengan perspektif isometrik scaleY(0.55) */}
+      {/* Rotor mangkuk berputar 360° dengan perspektif isometrik scaleY(0.55) tepat di poros tiang */}
       <div
-        className="pointer-events-none absolute left-1/2 top-[-2%] w-[94%] -translate-x-1/2"
+        className="pointer-events-none absolute w-[92%]"
         style={{
+          left: "47%",
+          top: "1.5%",
           aspectRatio: "1 / 1",
           transform: "translateX(-50%) scaleY(0.55)",
         }}
       >
         <div className="h-full w-full animate-[spin_2.2s_linear_infinite]">
-          {!cupImgFailed ? (
-            <img
-              src="/sprites/sprite_mangkuk_anemo.png"
-              alt="Mangkuk Anemometer"
-              draggable={false}
-              onError={() => setCupImgFailed(true)}
-              className="h-full w-full object-contain"
+          <svg viewBox="0 0 100 100" className="h-full w-full">
+            {[0, 120, 240].map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              const x2 = 50 + 34 * Math.cos(rad);
+              const y2 = 50 + 34 * Math.sin(rad);
+              return (
+                <g key={deg}>
+                  <line
+                    x1="50"
+                    y1="50"
+                    x2={x2}
+                    y2={y2}
+                    stroke="#5C4B3B"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx={x2}
+                    cy={y2}
+                    r="14"
+                    fill="#8C8C87"
+                    stroke="#5C4B3B"
+                    strokeWidth="4"
+                  />
+                  <circle
+                    cx={x2 - 3}
+                    cy={y2 - 3}
+                    r="6"
+                    fill="#CECCC2"
+                  />
+                </g>
+              );
+            })}
+            <circle
+              cx="50"
+              cy="50"
+              r="10"
+              fill="#A7A59D"
+              stroke="#5C4B3B"
+              strokeWidth="4"
             />
-          ) : (
-            <svg viewBox="0 0 100 100" className="h-full w-full">
-              {[0, 120, 240].map((deg) => {
-                const rad = (deg * Math.PI) / 180;
-                const x2 = 50 + 34 * Math.cos(rad);
-                const y2 = 50 + 34 * Math.sin(rad);
-                return (
-                  <g key={deg}>
-                    <line
-                      x1="50"
-                      y1="50"
-                      x2={x2}
-                      y2={y2}
-                      stroke="#5C4B3B"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                    />
-                    <circle
-                      cx={x2}
-                      cy={y2}
-                      r="14"
-                      fill="#8C8C87"
-                      stroke="#5C4B3B"
-                      strokeWidth="4"
-                    />
-                    <circle
-                      cx={x2 - 3}
-                      cy={y2 - 3}
-                      r="6"
-                      fill="#CECCC2"
-                    />
-                  </g>
-                );
-              })}
-              <circle
-                cx="50"
-                cy="50"
-                r="10"
-                fill="#A7A59D"
-                stroke="#5C4B3B"
-                strokeWidth="4"
-              />
-            </svg>
-          )}
+          </svg>
         </div>
       </div>
     </div>
@@ -171,6 +165,23 @@ export default function TamanAlatWebPage() {
     const sync = () => setPeserta(getOrInitPeserta());
     sync();
     window.addEventListener("bmkg-peserta-updated", sync);
+
+    // Jika dibuka dari scan QR (?code=BMKG-WAML-01 atau ?alat=sangkar_meteorologi)
+    const params = new URLSearchParams(window.location.search);
+    const qrParam = (params.get("code") ?? params.get("alat") ?? "")
+      .trim()
+      .toUpperCase();
+    if (qrParam) {
+      const matched = INSTRUMENTS.find(
+        (item) =>
+          item.kode_qr.toUpperCase() === qrParam ||
+          item.id.toUpperCase() === qrParam
+      );
+      if (matched) {
+        void openDetailModal(matched);
+      }
+    }
+
     return () => {
       window.removeEventListener("bmkg-peserta-updated", sync);
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -180,9 +191,7 @@ export default function TamanAlatWebPage() {
   }, []);
 
   function stopAudio() {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopEnergeticAudioGuide();
     setSpeakingId(null);
   }
 
@@ -196,21 +205,10 @@ export default function TamanAlatWebPage() {
       return;
     }
 
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(inst.narasi_audio);
-    utter.lang = "id-ID";
-    utter.rate = 0.96;
-    utter.pitch = 1.02;
-
-    const voices = window.speechSynthesis.getVoices();
-    const idVoice = voices.find((v) => v.lang.toLowerCase().startsWith("id"));
-    if (idVoice) utter.voice = idVoice;
-
-    utter.onend = () => setSpeakingId(null);
-    utter.onerror = () => setSpeakingId(null);
-
     setSpeakingId(inst.id);
-    window.speechSynthesis.speak(utter);
+    speakEnergeticAudioGuide(inst.id, inst.narasi_audio, () =>
+      setSpeakingId(null)
+    );
     const updated = await recordWebAudioPlayed();
     setPeserta(updated);
   }

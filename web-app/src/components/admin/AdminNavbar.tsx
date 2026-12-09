@@ -6,6 +6,7 @@ import {
   BarChart3,
   FileText,
   LogOut,
+  QrCode,
   Radio,
   Sun,
 } from "lucide-react";
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
   { href: "/admin/dashboard", label: "Dashboard BI", icon: BarChart3 },
   { href: "/admin/sesi-kuis", label: "Sesi Kuis", icon: Radio },
   { href: "/admin/paket-soal", label: "Paket Soal", icon: FileText },
+  { href: "/admin/qr-alat", label: "QR Alat", icon: QrCode },
 ];
 
 export default function AdminNavbar() {

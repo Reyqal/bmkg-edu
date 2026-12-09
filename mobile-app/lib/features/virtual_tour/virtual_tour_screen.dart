@@ -385,45 +385,78 @@ class _VirtualTourScreenState extends State<VirtualTourScreen>
       );
     }
 
-    final spriteH = inst.isAnimated ? spriteW * 3.2 : spriteW * 1.35;
+    if (inst.isAnimated) {
+      final spriteH = spriteW * 3.1;
+      final left = (canvasW * inst.koordinatX) - spriteW / 2;
+      final top = (canvasH * inst.koordinatY) - spriteH * 0.5;
+
+      return Positioned(
+        left: left,
+        top: top,
+        width: spriteW,
+        height: spriteH,
+        child: GestureDetector(
+          onTap: () => setState(() => _selectedInstrument = inst),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: isSelected
+                  ? [
+                      BoxShadow(
+                        color: BmkgColors.butterDeep.withValues(alpha: 0.72),
+                        blurRadius: 24,
+                        spreadRadius: 4,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: AnimatedAnemometerSprite(
+              poleAssetPath: inst.spritePath!,
+              width: spriteW,
+              highlighted: isSelected,
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Sprite statis menggunakan rasio aspek asli (sama persis seperti Web `w-full h-auto`)
     final left = (canvasW * inst.koordinatX) - spriteW / 2;
-    final top = (canvasH * inst.koordinatY) - spriteH * 0.56;
+    final top = canvasH * inst.koordinatY;
 
     return Positioned(
       left: left,
       top: top,
       width: spriteW,
-      height: spriteH,
-      child: GestureDetector(
-        onTap: () => setState(() => _selectedInstrument = inst),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: BmkgColors.butterDeep.withValues(alpha: 0.72),
-                      blurRadius: 24,
-                      spreadRadius: 4,
-                    ),
-                  ]
-                : null,
+      child: FractionalTranslation(
+        translation: const Offset(0, -0.5),
+        child: GestureDetector(
+          onTap: () => setState(() => _selectedInstrument = inst),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: isSelected
+                  ? [
+                      BoxShadow(
+                        color: BmkgColors.butterDeep.withValues(alpha: 0.72),
+                        blurRadius: 24,
+                        spreadRadius: 4,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Image.asset(
+              inst.spritePath!,
+              width: spriteW,
+              fit: BoxFit.fitWidth,
+              color: isSelected
+                  ? BmkgColors.butter.withValues(alpha: 0.28)
+                  : null,
+              colorBlendMode: isSelected ? BlendMode.srcATop : null,
+            ),
           ),
-          child: inst.isAnimated
-              ? AnimatedAnemometerSprite(
-                  poleAssetPath: inst.spritePath!,
-                  width: spriteW,
-                  highlighted: isSelected,
-                )
-              : Image.asset(
-                  inst.spritePath!,
-                  fit: BoxFit.contain,
-                  color: isSelected
-                      ? BmkgColors.butter.withValues(alpha: 0.28)
-                      : null,
-                  colorBlendMode: isSelected ? BlendMode.srcATop : null,
-                ),
         ),
       ),
     );

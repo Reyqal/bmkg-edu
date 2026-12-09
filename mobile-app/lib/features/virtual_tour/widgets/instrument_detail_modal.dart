@@ -29,11 +29,6 @@ class _InstrumentDetailModalState extends State<InstrumentDetailModal> {
   @override
   void initState() {
     super.initState();
-    if (widget.progress.autoAudioGuide && widget.progress.soundEnabled) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _playAudioGuide();
-      });
-    }
   }
 
   @override

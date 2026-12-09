@@ -72,7 +72,8 @@ class _AnimatedAnemometerSpriteState extends State<AnimatedAnemometerSprite>
 
           // Rotor mangkuk anemometer berotasi 360° dengan perspektif isometrik scaleY(0.55)
           Positioned(
-            top: totalHeight * 0.01,
+            left: widget.width * 0.47 - cupSize / 2,
+            top: totalHeight * 0.015,
             child: AnimatedBuilder(
               animation: _spinCtrl,
               builder: (context, child) {

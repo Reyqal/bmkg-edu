@@ -118,35 +118,10 @@ export default function BerandaPenggunaPage() {
               {/* Pratinjau Mini Taman Alat */}
               <div className="relative mt-4 h-56 w-full overflow-hidden rounded-2xl border-2 border-bmkg-brown bg-bmkg-soft">
                 <Image
-                  src="/sprites/bg_taman_kosong.png"
-                  alt="Taman Alat BMKG Palu"
+                  src="/sprites/preview.png"
+                  alt="Pratinjau Taman Alat BMKG Palu"
                   fill
                   className="object-cover"
-                />
-                <img
-                  src="/sprites/sprite_sangkar_meteorologi.png"
-                  alt="Sangkar Meteorologi"
-                  className="pointer-events-none absolute bottom-10 left-[28%] w-16 drop-shadow"
-                />
-                <img
-                  src="/sprites/sprite_penangkar_hujan.png"
-                  alt="Penangkar Hujan Hellmann"
-                  className="pointer-events-none absolute bottom-4 left-[40%] w-12 drop-shadow"
-                />
-                <img
-                  src="/sprites/sprite_panci_penguapan_terbuka.png"
-                  alt="Panci Penguapan"
-                  className="pointer-events-none absolute bottom-8 right-[24%] w-16 drop-shadow"
-                />
-                <img
-                  src="/sprites/sprite_anemometer.png"
-                  alt="Anemometer"
-                  className="pointer-events-none absolute bottom-5 right-[18%] w-8 drop-shadow"
-                />
-                <img
-                  src="/sprites/sprite_campbell.png"
-                  alt="Campbell-Stokes"
-                  className="pointer-events-none absolute bottom-1 left-[53%] w-9 drop-shadow"
                 />
               </div>
             </div>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { BadgeCheck, QrCode, Sun, User } from "lucide-react";
 import { BadgeCheck, Compass, QrCode, Sun, User } from "lucide-react";
 import { setActivePetugas } from "@/lib/data-service";
 import { DEFAULT_PETUGAS } from "@/lib/mock-data";
@@ -16,10 +15,8 @@ import {
 
 export default function LoginPage() {
   const router = useRouter();
-  const [role, setRole] = useState<"penjelajah" | "petugas">("petugas");
   const [role, setRole] = useState<"penjelajah" | "petugas">("penjelajah");
   const [mode, setMode] = useState<"masuk" | "daftar">("masuk");
-  const [identifier, setIdentifier] = useState("199504122020121001");
   const [namaTampilan, setNamaTampilan] = useState("");
   const [identifier, setIdentifier] = useState("rara.pelajar@email.com");
   const [password, setPassword] = useState("bmkgpalu2026");
@@ -34,7 +31,6 @@ export default function LoginPage() {
     );
   }
 
-  function handleSubmit(e: React.FormEvent) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
@@ -46,8 +42,6 @@ export default function LoginPage() {
       });
       setSubmitting(false);
       router.push("/admin/dashboard");
-    } else {
-      router.push("/");
       return;
     }
 
@@ -82,7 +76,6 @@ export default function LoginPage() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-bmkg-brown/85">
               Portal terpadu edukasi meteorologi untuk pelajar, guru pendamping,
-              dan Tim DATIN Stasiun Meteorologi Kelas I Mutiara SIS Al-Jufri Palu.
               dan Tim DATIN Stasiun Meteorologi Kelas I Mutiara SIS Al-Jufri
               Palu.
             </p>
@@ -101,26 +94,21 @@ export default function LoginPage() {
           <div className="mt-5 space-y-2.5">
             <div className="rounded-2xl border-2 border-bmkg-brown bg-bmkg-cream p-3.5 text-xs">
               <p className="font-bold flex items-center gap-1.5 text-sm">
-                <User className="h-4 w-4" /> Penjelajah (Pelajar &amp; Umum)
                 <User className="h-4 w-4" /> Pelajar &amp; Umum (Penjelajah)
               </p>
               <p className="mt-0.5 text-bmkg-muted">
-                Ikuti kuis kelas real-time, simpan riwayat skor, dan pantau
-                lencana.
                 Jelajahi Tur Virtual Taman Alat, simulasi cuaca lokal, gabung
                 kuis kelas, dan kumpulkan lencana Junior Observer.
               </p>
             </div>
             <div className="rounded-2xl border-2 border-bmkg-brown bg-bmkg-cream p-3.5 text-xs">
               <p className="font-bold flex items-center gap-1.5 text-sm">
-                <BadgeCheck className="h-4 w-4" /> Petugas BMKG (DATIN &amp; Forecaster)
                 <BadgeCheck className="h-4 w-4" /> Petugas BMKG (DATIN &amp;
                 Forecaster)
               </p>
               <p className="mt-0.5 text-bmkg-muted">
-                Buat sesi kuis proyektor, kelola paket soal + AI Generator, dan
-                Buat sesi kuis proyektor, kelola bank soal + AI Generator, dan
-                buka Dashboard BI.
+                Buat sesi kuis proyektor, kelola bank soal + AI Generator, cetak
+                QR Taman Alat, dan buka Dashboard BI.
               </p>
             </div>
           </div>
@@ -142,7 +130,6 @@ export default function LoginPage() {
                   : "text-bmkg-brown/80"
               }`}
             >
-              <User className="h-4 w-4" /> Penjelajah
               <User className="h-4 w-4" /> Pelajar &amp; Umum
             </button>
             <button
@@ -183,7 +170,6 @@ export default function LoginPage() {
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
             {mode === "daftar" && role === "penjelajah" && (
               <div>
@@ -200,7 +186,6 @@ export default function LoginPage() {
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold">
               <label className="mb-1 block text-xs font-bold">
                 {role === "petugas"
                   ? "NIP atau Username Petugas (Stasiun WAML)"
@@ -210,27 +195,21 @@ export default function LoginPage() {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 required
-                className="w-full rounded-full border-2 border-bmkg-brown bg-white px-4 py-3 text-sm outline-none focus:border-bmkg-green"
                 className="w-full rounded-full border-2 border-bmkg-brown bg-white px-4 py-2.5 text-sm outline-none focus:border-bmkg-green"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold">
-                Kata Sandi
-              </label>
               <label className="mb-1 block text-xs font-bold">Kata Sandi</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full rounded-full border-2 border-bmkg-brown bg-white px-4 py-3 text-sm outline-none focus:border-bmkg-green"
                 className="w-full rounded-full border-2 border-bmkg-brown bg-white px-4 py-2.5 text-sm outline-none focus:border-bmkg-green"
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
             {mode === "daftar" && role === "penjelajah" && (
               <div className="grid grid-cols-5 gap-2.5">
                 <div className="col-span-3">
@@ -266,13 +245,9 @@ export default function LoginPage() {
             <div className="pt-2 space-y-2.5">
               <button
                 type="submit"
-                className="flex-1 rounded-full border-2 border-bmkg-brown bg-bmkg-green py-3 font-display text-base font-semibold hover:brightness-95 transition"
                 disabled={submitting}
                 className="w-full rounded-full border-2 border-bmkg-brown bg-bmkg-green py-3 font-display text-base font-semibold hover:brightness-95 transition disabled:opacity-60"
               >
-                {role === "petugas"
-                  ? "Masuk Panel Petugas BMKG"
-                  : "Masuk sebagai Penjelajah"}
                 {submitting
                   ? "Memproses..."
                   : role === "petugas"
@@ -281,12 +256,6 @@ export default function LoginPage() {
                       ? "Daftar & Masuk ke Beranda"
                       : "Masuk ke Beranda BMKG Edu"}
               </button>
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-bmkg-brown bg-bmkg-butter px-5 py-3 font-display text-sm font-semibold hover:brightness-95 transition"
-              >
-                <QrCode className="h-4 w-4" /> Masuk Pakai Kode Sesi
-              </Link>
 
               {role === "penjelajah" && (
                 <div className="grid gap-2.5 sm:grid-cols-2">

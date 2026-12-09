@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../services/audio_guide_service.dart';
-import '../../services/instrument_repository.dart';
 import '../../services/progress_service.dart';
+import '../ar_scanner/ar_instrument_scanner_screen.dart';
 import '../badges/badges_screen.dart';
 import '../profile/profile_screen.dart';
 import '../quiz/join_quiz_screen.dart';
-import '../quiz/qr_scanner_screen.dart';
 import '../virtual_tour/virtual_tour_screen.dart';
 import '../weather_sim/weather_sim_screen.dart';
 
@@ -168,53 +167,8 @@ class HomeScreen extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   Image.asset(
-                    'assets/images/sprites/bg_taman_kosong.png',
+                    'assets/images/sprites/preview.png',
                     fit: BoxFit.cover,
-                  ),
-                  Positioned(
-                    left: 58,
-                    bottom: 42,
-                    width: 68,
-                    child: Image.asset(
-                      'assets/images/sprites/sprite_sangkar_meteorologi.png',
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  Positioned(
-                    left: 112,
-                    bottom: 18,
-                    width: 50,
-                    child: Image.asset(
-                      'assets/images/sprites/sprite_penangkar_hujan.png',
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  Positioned(
-                    right: 72,
-                    bottom: 36,
-                    width: 66,
-                    child: Image.asset(
-                      'assets/images/sprites/sprite_panci_penguapan_terbuka.png',
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  Positioned(
-                    right: 46,
-                    bottom: 24,
-                    width: 34,
-                    child: Image.asset(
-                      'assets/images/sprites/sprite_anemometer.png',
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  Positioned(
-                    right: 118,
-                    bottom: 6,
-                    width: 34,
-                    child: Image.asset(
-                      'assets/images/sprites/sprite_campbell.png',
-                      fit: BoxFit.contain,
-                    ),
                   ),
                   Positioned(
                     top: 10,
@@ -422,42 +376,12 @@ class HomeScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       borderRadius: 22,
       color: BmkgColors.sky.withValues(alpha: 0.55),
-      onTap: () async {
-        final code = await Navigator.of(context).push<String>(
+      onTap: () {
+        Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const QrScannerScreen(
-              title: 'Scan QR Taman Alat / Sesi',
-              subtitle:
-                  'Arahkan kamera ke QR Code pada papan instrumen (BMKG-WAML-01..07) atau QR sesi kuis kelas.',
-            ),
+            builder: (_) => ArInstrumentScannerScreen(progress: progress),
           ),
         );
-        if (code == null || !context.mounted) return;
-        await progress.recordQrScanUsed();
-
-        final instrument = await InstrumentRepository.instance.findByQrCode(
-          code,
-        );
-        if (!context.mounted) return;
-
-        if (instrument != null) {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => VirtualTourScreen(
-                progress: progress,
-                initialInstrumentId: instrument.id,
-                openedViaQr: true,
-              ),
-            ),
-          );
-        } else {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) =>
-                  JoinQuizScreen(progress: progress, initialRoomCode: code),
-            ),
-          );
-        }
       },
       child: Row(
         children: [
@@ -470,7 +394,7 @@ class HomeScreen extends StatelessWidget {
               border: Border.all(color: BmkgColors.brown, width: 1.8),
             ),
             child: const Icon(
-              Icons.qr_code_scanner_rounded,
+              Icons.view_in_ar_rounded,
               color: BmkgColors.brown,
             ),
           ),
@@ -480,11 +404,11 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Sedang Berkunjung ke Taman Alat?',
+                  'AR Scan QR Taman Alat',
                   style: BmkgTheme.displayStyle(fontSize: 15),
                 ),
                 Text(
-                  'Pindai QR Code fisik instrumen atau QR Kuis proyektor',
+                  'Arahkan kamera ke QR alat agar foto & info timbul secara AR',
                   style: BmkgTheme.bodyStyle(
                     fontSize: 12,
                     color: BmkgColors.brownMuted,

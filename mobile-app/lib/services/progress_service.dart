@@ -23,7 +23,7 @@ class ProgressService extends ChangeNotifier {
   AppUser? _currentUser;
   final Set<String> _exploredIds = <String>{};
   final Map<String, String> _unlockedBadges = <String, String>{};
-  bool _autoAudioGuide = true;
+  bool _autoAudioGuide = false;
   bool _soundEnabled = true;
   int _totalPoints = 0;
   int _quizSessionsCount = 0;
@@ -61,7 +61,7 @@ class ProgressService extends ChangeNotifier {
       } catch (_) {}
     }
 
-    _autoAudioGuide = _prefs?.getBool(_kAutoAudio) ?? true;
+    _autoAudioGuide = _prefs?.getBool(_kAutoAudio) ?? false;
     _soundEnabled = _prefs?.getBool(_kSoundEnabled) ?? true;
     _totalPoints = _prefs?.getInt(_kPoints) ?? 0;
     _quizSessionsCount = _prefs?.getInt(_kQuizCount) ?? 0;

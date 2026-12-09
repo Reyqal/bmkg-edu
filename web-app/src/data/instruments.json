@@ -124,9 +124,9 @@
       ],
       "fakta_lokal": "Satu milimeter curah hujan pada penangkar OBS berarti terdapat 1 liter air hujan yang merata pada setiap 1 meter persegi lahan datar. Data harian dari OBS Stasiun Palu menjadi acuan penting bagi sektor pertanian Lembah Palu dan mitigasi banjir bandang.",
       "narasi_audio": "Kenalkan, ini Penangkar Hujan Observatorium atau disingkat OBS! Alat manual berbentuk corong tinggi ini adalah standar utama BMKG untuk menakar akumulasi hujan harian. Setiap pagi pukul tujuh, petugas observer membuka keran alat ini dan mengukur airnya dengan gelas ukur. Ingat ya, satu milimeter hujan artinya satu liter air di setiap satu meter persegi!",
-      "koordinat_x": 0.83,
-      "koordinat_y": 0.39,
-      "width_ratio": 0.041,
+      "koordinat_x": 0.805,
+      "koordinat_y": 0.405,
+      "width_ratio": 0.044,
       "is_animated": false,
       "sprite_path": "assets/images/sprites/sprite_penangkar_hujan_corong.png",
       "diagram_cara_kerja_path": "assets/images/sprites/sprite_penangkar_hujan_corong.png"
@@ -165,9 +165,9 @@
       ],
       "fakta_lokal": "Karena Lembah Palu beriklim kering, panas, dan berangin kencang di siang hari, laju penguapan harian yang terukur pada Panci Penguapan Stamet Palu tergolong tinggi dibandingkan wilayah tropis lembap lainnya, sehingga sangat berguna bagi pengelolaan irigasi dan bendungan.",
       "narasi_audio": "Lihat kolam bundar kecil ini! Namanya Panci Penguapan Terbuka atau Open Pan Evaporimeter. Alat ini mengukur seberapa banyak air yang menguap ke udara setiap harinya. Petugas mengukur perubahan tinggi air dengan alat khusus bernama hook gauge. Karena Palu terkenal panas dan berangin, air di panci ini bisa menguap lebih cepat dibanding daerah lain!",
-      "koordinat_x": 0.66,
-      "koordinat_y": 0.58,
-      "width_ratio": 0.12,
+      "koordinat_x": 0.685,
+      "koordinat_y": 0.595,
+      "width_ratio": 0.105,
       "is_animated": false,
       "sprite_path": "assets/images/sprites/sprite_panci_penguapan_terbuka.png",
       "diagram_cara_kerja_path": "assets/images/sprites/sprite_panci_penguapan_terbuka.png"
@@ -206,9 +206,9 @@
       ],
       "fakta_lokal": "Terletak sangat dekat dengan garis khatulistiwa, Kota Palu menerima penyinaran matahari melimpah sepanjang tahun. Data Campbell-Stokes menjadi salah satu topik yang paling sering menantang pelajar dalam kuis literasi BMKG Edu!",
       "narasi_audio": "Wah, bola kristal ini bukan untuk meramal, lho! Ini adalah Campbell-Stokes, pengukur lama penyinaran matahari. Cara kerjanya mirip kaca pembesar: bola kaca memfokuskan sinar matahari hingga membakar garis kecil di atas kertas khusus berskala jam. Saat tertutup awan, pembakaran berhenti. Dari panjang jejak terbakar itulah petugas tahu berapa jam matahari bersinar cerah hari ini.",
-      "koordinat_x": 0.58,
-      "koordinat_y": 0.84,
-      "width_ratio": 0.07,
+      "koordinat_x": 0.57,
+      "koordinat_y": 0.69,
+      "width_ratio": 0.056,
       "is_animated": false,
       "sprite_path": "assets/images/sprites/sprite_campbell.png",
       "diagram_cara_kerja_path": "assets/images/sprites/sprite_campbell.png"
@@ -247,9 +247,9 @@
       ],
       "fakta_lokal": "Pemantauan angin di Bandara Mutiara SIS Al-Jufri Palu sangat krusial bagi keselamatan penerbangan karena fenomena angin lembah dan potensi windshear (perubahan mendadak arah/kecepatan angin) saat pesawat lepas landas maupun mendarat.",
       "narasi_audio": "Lihat mangkuk yang berputar di atas tiang tinggi itu! Itu adalah Anemometer, alat pengukur kecepatan dan arah angin. Makin kencang angin bertiup, makin cepat mangkuknya berputar. Data angin dari alat ini sangat penting bagi pilot di Bandara Mutiara SIS Al-Jufri Palu agar dapat mewaspadai perubahan angin mendadak atau windshear saat mendarat.",
-      "koordinat_x": 0.70,
-      "koordinat_y": 0.50,
-      "width_ratio": 0.08,
+      "koordinat_x": 0.732,
+      "koordinat_y": 0.515,
+      "width_ratio": 0.092,
       "is_animated": true,
       "sprite_path": "assets/images/sprites/sprite_anemometer.png",
       "diagram_cara_kerja_path": "assets/images/sprites/sprite_anemometer.png"
@@ -271,7 +271,7 @@
       "width_ratio": 0.24,
       "is_animated": false,
       "sprite_path": null,
-      "diagram_cara_kerja_path": "assets/images/sprites/bg_taman_kosong.png"
+      "diagram_cara_kerja_path": "assets/images/sprites/gedung_bmkg.png"
     }
   ]
 }
